@@ -12,11 +12,11 @@ The environment consists of two Web APIs, an Aspire AppHost, and a k6 load-testi
 
 ```mermaid
 flowchart TD
-    K6["k6 Load Tests"]
+    L["Load Tests Tooling"]
     A["Web API A"]
     B["Web API B"]
 
-    K6 -->|GET /foo| A
+    L -->|GET /foo| A
     A -->|GET /bar| B
 ```
 
