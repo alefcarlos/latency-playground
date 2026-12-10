@@ -1,0 +1,35 @@
+#:package Aspire.Hosting.AppHost@17.0.0
+#:package Aspire.Hosting.Dotnet@17.0.0
+#:package CommunityToolkit.Aspire.Hosting.k6@17.0.1-beta.1093
+#:package Scalar.Aspire@1.5.0
+
+using CommunityToolkit.Aspire.Hosting.k6;
+using Scalar.Aspire;
+
+var builder = DistributedApplication.CreateBuilder(args);
+
+var apib = builder.AddDotnetProject("webapi-b", "./webapi_b.cs")
+    ;
+
+var apia = builder.AddDotnetProject("webapi-a", "./webapi_a.cs")
+    .WithReference(apib)
+    .WaitFor(apib)
+    ;
+
+builder.AddScalarApiReference()
+    .WithApiReference(apia)
+    .WithApiReference(apib)
+    .WaitFor(apia)
+    .WaitFor(apib)
+    ;
+
+builder.AddK6("load-tests")
+    .WithBindMount("load-tests", "/load-tests", isReadOnly: true)
+    .WithScript("/load-tests/main.js", virtualUsers: 50, summaryMode: K6SummaryMode.Full)
+    .WithReference(apia)
+    .WithReference(apib)
+    .WaitFor(apia)
+    .WaitFor(apib)
+    ;
+
+builder.Build().Run();
