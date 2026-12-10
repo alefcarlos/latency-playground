@@ -1,5 +1,5 @@
-#:package Aspire.Hosting.AppHost@17.0.0
-#:package Aspire.Hosting.Dotnet@17.0.0
+#:package Aspire.Hosting.AppHost@17.0.1
+#:package Aspire.Hosting.Dotnet@17.0.1
 #:package CommunityToolkit.Aspire.Hosting.k6@17.0.1-beta.1093
 #:package Scalar.Aspire@1.5.0
 
@@ -24,6 +24,7 @@ builder.AddScalarApiReference()
     ;
 
 builder.AddK6("load-tests")
+    .WithExplicitStart()
     .WithBindMount("load-tests", "/load-tests", isReadOnly: true)
     .WithScript("/load-tests/main.js", virtualUsers: 50, duration: "2m")
     .WithReference(apia)
