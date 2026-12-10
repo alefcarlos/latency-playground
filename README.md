@@ -59,14 +59,6 @@ Aspire starts the Web APIs, Scalar API reference, and k6 load-testing resource a
 
 The k6 scenario is located in `load-tests/main.js`.
 
-The current scenario:
-
-1. Sends an HTTP GET request to Web API A (`/foo`).
-2. Web API A forwards the request to Web API B (`/bar`).
-3. Waits one second before the next iteration.
-
-The AppHost configures the load test with **50 virtual users** and a full execution summary.
-
 ## Experiments
 
 This repository is intended to evolve as a collection of performance experiments.

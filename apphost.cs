@@ -3,7 +3,6 @@
 #:package CommunityToolkit.Aspire.Hosting.k6@17.0.1-beta.1093
 #:package Scalar.Aspire@1.5.0
 
-using CommunityToolkit.Aspire.Hosting.k6;
 using Scalar.Aspire;
 
 var builder = DistributedApplication.CreateBuilder(args);
@@ -33,4 +32,10 @@ builder.AddK6("load-tests")
     .WaitFor(apib)
     ;
 
-builder.Build().Run();
+builder.AddExecutable("bombardier-load-tests", "bombardier", ".", "-c", "50", "-d", "10s", "-l", "$WEBAPI_A_HTTP")
+    .WithReference(apia)
+    .WaitFor(apia)
+    .WithExplicitStart()
+    ;
+
+await builder.Build().RunAsync();
