@@ -28,6 +28,7 @@ flowchart TD
 | **Web API B** | Downstream API. Exposes `/bar` and returns a simple response. |
 | **Aspire AppHost** | Orchestrates the APIs, service references, Scalar, and load-testing execution. |
 | **k6** | Executes HTTP load tests against the application. |
+| **bombardier** | Executes HTTP load tests against the application. |
 | **Scalar** | Provides interactive API documentation for both APIs. |
 
 ## Technology Stack
