@@ -32,8 +32,14 @@ builder.AddK6("load-tests")
     .WaitFor(apib)
     ;
 
-builder.AddExecutable("bombardier-load-tests", "bombardier", ".", "-c", "50", "-d", "10s", "-l", "http://localhost:5000/foo")
-    .WithReference(apia)
+builder.AddExecutable("bombardier-load-tests",
+         "bombardier",
+         ".",
+         "-c", "50",
+         "-d", "10s",
+         "-l",
+         ReferenceExpression.Create($"{apia.GetEndpoint("http")}/foo")
+         )
     .WaitFor(apia)
     .WithExplicitStart()
     ;
