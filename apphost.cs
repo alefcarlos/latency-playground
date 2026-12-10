@@ -25,7 +25,7 @@ builder.AddScalarApiReference()
 
 builder.AddK6("load-tests")
     .WithBindMount("load-tests", "/load-tests", isReadOnly: true)
-    .WithScript("/load-tests/main.js", virtualUsers: 50, summaryMode: K6SummaryMode.Full)
+    .WithScript("/load-tests/main.js", virtualUsers: 50, duration: "2m")
     .WithReference(apia)
     .WithReference(apib)
     .WaitFor(apia)
